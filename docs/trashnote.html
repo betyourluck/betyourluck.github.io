@@ -2060,6 +2060,38 @@
       }
     });
 
+    // デスクトップアプリ移行のお知らせ（最初に開いたときに表示）
+    // 「今後表示しない」にチェックすると設定データに保存され、次回から出ない
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('trashnote_hide_desktop_notice') === 'true') return;
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;';
+      const box = document.createElement('div');
+      box.style.cssText = 'background:var(--bg-secondary,#18181b);color:var(--text-main,#f4f4f5);border:1px solid var(--border-color,#2e2e33);border-radius:12px;padding:24px;max-width:420px;margin:16px;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-family:sans-serif;';
+      box.innerHTML = '<p style="margin:0 0 12px;line-height:1.6;">trashnoteはデスクトップアプリになりました。</p>'
+        + '<p style="margin:0 0 20px;"><a href="https://github.com/betyourluck/pugillares/releases/latest" target="_blank" rel="noopener" style="color:var(--accent-primary,#3b82f6);word-break:break-all;">https://github.com/betyourluck/pugillares/releases/latest</a></p>';
+      const label = document.createElement('label');
+      label.style.cssText = 'display:flex;align-items:center;gap:8px;margin:0 0 20px;cursor:pointer;font-size:14px;color:var(--text-muted,#a1a1aa);';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode('今後表示しない'));
+      box.appendChild(label);
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = '閉じる';
+      closeBtn.style.cssText = 'background:var(--accent-primary,#3b82f6);color:#fff;border:none;border-radius:8px;padding:8px 20px;cursor:pointer;font-size:14px;';
+      const close = () => {
+        if (checkbox.checked) localStorage.setItem('trashnote_hide_desktop_notice', 'true');
+        overlay.remove();
+      };
+      closeBtn.addEventListener('click', close);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+      box.appendChild(closeBtn);
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      closeBtn.focus();
+    });
+
     // アプリ初期化実行 (非同期ロード完了後に起動)
     window.addEventListener('DOMContentLoaded', () => {
       if (window.require) {
