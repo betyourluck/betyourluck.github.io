@@ -2102,8 +2102,8 @@
               <span class="lang-ja">柔軟な接続先 (Local LLM)</span>
               <span class="lang-en">Flexible Providers &amp; Local LLMs</span>
             </h3>
-            <p class="capability-desc lang-ja">OpenAI / Anthropic / Gemini / xAI / Meta / Perplexity に加え、OllamaやLM Studio等のローカルLLMへも直接接続。</p>
-            <p class="capability-desc lang-en">Direct connectivity to OpenAI, Anthropic, Gemini, xAI, Meta, and Perplexity, plus local models via Ollama or LM Studio.</p>
+            <p class="capability-desc lang-ja">OpenAI / Anthropic / Gemini / xAI / Meta / Perplexity に加え、ローカルLLMにも対応。モデルをアプリの中でダウンロードしてこの端末で動かすことも、OllamaやLM Studio等へ接続することもできます。</p>
+            <p class="capability-desc lang-en">Direct connectivity to OpenAI, Anthropic, Gemini, xAI, Meta, and Perplexity, plus local LLMs: download a model and run it on this device from inside the app, or connect to Ollama or LM Studio.</p>
           </div>
 
           <!-- 11 -->
@@ -2361,11 +2361,11 @@
             <div class="faq-answer">
               <div class="lang-ja">
                 すべての会話データはローカルの <code>redb</code> に保存され、計測・解析・クラッシュ報告の送信はありません（そのための仕組みを組み込んでいません）。APIキーはOS標準のクレデンシャルストア（Windows Credential Manager / macOS Keychain / Secret Service）に暗号化保存されます。<br><br>
-                外部へ通信するのは、<strong>利用者が自分で設定した接続先</strong>（LLM のプロバイダ・MCP サーバーなど）と<strong>モデル単価表の取得先</strong>の 2 つです。単価表の取得は<strong>利用者が「取得」ボタンを押したときにのみ</strong>行われます（起動時・定期的な確認はしません）。既定の取得先は開発者が用意した GitHub 上の静的ファイルで、<strong>設定画面から変更・空にできます</strong>。OAuth の認可を選んだ MCP サーバーでは、その MCP サーバーが指定する認可サーバーとも通信します（ブラウザが開くのは「認可する」を押したときだけです）。<strong>例外は web の取得（<code>fetch</code>）</strong>で、利用者がエージェントごとに有効にすると、そのエージェントのモデルが選んだ web ページへアプリが直接取りに行きます（既定ではオフ。この端末のネットワークの中へは行きません）。詳細はプライバシーポリシーに記載しています。
+                外部へ通信するのは、<strong>利用者が自分で設定した接続先</strong>（LLM のプロバイダ・MCP サーバーなど）と<strong>モデル単価表の取得先</strong>の 2 つです。単価表の取得は<strong>利用者が「取得」ボタンを押したときにのみ</strong>行われます（起動時・定期的な確認はしません）。既定の取得先は開発者が用意した GitHub 上の静的ファイルで、<strong>設定画面から変更・空にできます</strong>。OAuth の認可を選んだ MCP サーバーでは、その MCP サーバーが指定する認可サーバーとも通信します（ブラウザが開くのは「認可する」を押したときだけです）。<strong>例外は web の取得（<code>fetch</code>）</strong>で、利用者がエージェントごとに有効にすると、そのエージェントのモデルが選んだ web ページへアプリが直接取りに行きます（既定ではオフ。この端末のネットワークの中へは行きません）。また、<strong>ローカルモデルのダウンロード</strong>を押したときだけ、Hugging Face と GitHub からファイルを取ります。詳細はプライバシーポリシーに記載しています。
               </div>
               <div class="lang-en">
                 All conversation data is persisted locally in <code>redb</code>. There is zero telemetry, tracking, or crash analytics embedded in the application. API keys are securely encrypted inside OS-level vaults (Windows Credential Manager, macOS Keychain, Linux Secret Service).<br><br>
-                The app talks to two kinds of destinations: <strong>endpoints you configure yourself</strong> (LLM providers, MCP servers and the like) and the <strong>pricing reference table</strong>. The table is fetched <strong>strictly when the user clicks the "Fetch" button</strong> (never automatically at startup or periodically). The default endpoint is a static GitHub file, which you can <strong>modify or clear in Settings</strong>. For an MCP server you choose to connect with OAuth, the app also talks to the authorization server that MCP server names (the browser opens only when you press "Authorize"). <strong>The exception is web fetching (<code>fetch</code>)</strong>: when you turn it on for an agent, the app itself goes to web pages that agent's model chooses (off by default; it never reaches inside this machine's network). Full details are documented in our Privacy Policy.
+                The app talks to two kinds of destinations: <strong>endpoints you configure yourself</strong> (LLM providers, MCP servers and the like) and the <strong>pricing reference table</strong>. The table is fetched <strong>strictly when the user clicks the "Fetch" button</strong> (never automatically at startup or periodically). The default endpoint is a static GitHub file, which you can <strong>modify or clear in Settings</strong>. For an MCP server you choose to connect with OAuth, the app also talks to the authorization server that MCP server names (the browser opens only when you press "Authorize"). <strong>The exception is web fetching (<code>fetch</code>)</strong>: when you turn it on for an agent, the app itself goes to web pages that agent's model chooses (off by default; it never reaches inside this machine's network). The app also gets files from Hugging Face and GitHub, <strong>only when you press the button to download a local model</strong>. Full details are documented in our Privacy Policy.
               </div>
             </div>
           </div>
@@ -2373,18 +2373,20 @@
           <!-- Q4 -->
           <div class="faq-item reveal delay-300">
             <button class="faq-question" type="button" aria-expanded="false">
-              <span class="lang-ja">ローカルLLM（Ollama / LM Studio）でも動作しますか？</span>
-              <span class="lang-en">Does it work with local LLMs (Ollama / LM Studio)?</span>
+              <span class="lang-ja">ローカルLLMでも動作しますか？</span>
+              <span class="lang-en">Does it work with local LLMs?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </button>
             <div class="faq-answer">
               <div class="lang-ja">
-                はい。ベースURLが柔軟に指定可能なため、OpenAI互換エンドポイントを提供するOllamaやLM Studio、vLLMなどのローカルLLMと直接連携できます。
+                はい。方法は2つあります。<strong>1つ目は、Fuseforks の中でモデルをダウンロードして動かす方法</strong>です。推論サーバー（llama.cpp）の取得と起動もアプリが行い、GPU があれば自動で使います。モデルへの要求はこの端末の外へ出ません。CPU だけでは長い入力がとても遅くなるため、会話に使うなら GPU をお勧めします。<br><br>
+                2つ目は、OllamaやLM Studio、vLLMなど、OpenAI互換エンドポイントを提供するサーバーへベースURLで接続する方法です。
               </div>
               <div class="lang-en">
-                Yes. Thanks to custom base URL configuration, Fuseforks connects directly to Ollama, LM Studio, vLLM, or any local inference server exposing an OpenAI-compatible endpoint.
+                Yes, in two ways. <strong>You can download a model and run it inside Fuseforks</strong>: the app also fetches and starts the inference server (llama.cpp) and uses the GPU automatically if there is one. Requests to the model do not leave this device. Long inputs are very slow on the CPU alone, so a GPU is recommended for conversation.<br><br>
+                You can also set a base URL and connect to Ollama, LM Studio, vLLM, or any local inference server exposing an OpenAI-compatible endpoint.
               </div>
             </div>
           </div>
