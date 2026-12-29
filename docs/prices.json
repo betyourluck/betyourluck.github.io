@@ -1,7 +1,7 @@
 {
- "_notice": "Derived from BerriAI/litellm model_prices_and_context_window.json (MIT License, Copyright (c) 2023 Berri AI), fetched 2026-08-18. Entries whose key contains a provider prefix (e.g. perplexity/, openai/ via Perplexity) were transcribed by hand from Perplexity's published pricing page on 2026-08-20; the same model can cost a different amount through a different gateway. Rates are approximate and provided as-is; verify against each provider's official pricing page. claude-fable-5-1 was transcribed by hand from Anthropic's first-party pricing on 2026-09-02 (cache read $0.25/MTok; other rates as claude-fable-5). max_input_tokens was added on 2026-09-05 from the same LiteLLM file as of that day (bare key first; prefixed candidates only when they agree; omitted when they disagree or are absent) — rates and keys were left untouched. On 2026-09-23 rates were refreshed from LiteLLM commit 721d39f: each entry was traced to the LiteLLM item whose rates it matched in the 2026-08-18 snapshot (commit f570af9), and only entries whose same item changed were updated (154); models that appeared in LiteLLM after 2026-08-18 were added (443) with the same bare-key-first rule. Hand-transcribed entries and entries whose source item left LiteLLM were not touched. On 2026-10-06 rates were refreshed from LiteLLM commit 9cc15e9 the same way (traced from commit 721d39f): 38 entries updated and 111 models added; hand-transcribed entries were not touched. On 2026-10-06 jais-13b-chat and jais-30b-chat were removed: their LiteLLM rates exceed $1,000/MTok and Fuseforks rejects them as malformed. On 2026-10-13 rates were refreshed from LiteLLM commit e5db66d the same way (traced from commit 9cc15e9): 21 entries updated and 30 models added; hand-transcribed entries were not touched. On 2026-10-20 rates were refreshed from LiteLLM commit 7ef9268 the same way (traced from commit e5db66d): 0 entries updated and 22 models added; hand-transcribed entries were not touched. On 2026-10-29 rates were refreshed from LiteLLM commit 42d2909 the same way (traced from commit 7ef9268): 19 entries updated and 57 models added; hand-transcribed entries were not touched. On 2026-11-08 cache_write_1h_per_mtok was added by hand to claude-opus-5-5 ($8/MTok) and claude-mythos-5-1 ($20/MTok): Anthropic's prompt-caching documentation prices 1-hour cache writes at 2 times the base input price; no other entry was touched. On 2026-11-15 rates were refreshed from LiteLLM commit 09ce4f5 the same way (traced from commit 42d2909): 15 entries updated and 177 models added; hand-transcribed entries were not touched. On 2026-11-22 rates were refreshed from LiteLLM commit 754c222 the same way (traced from commit 09ce4f5): 11 entries updated and 51 models added; hand-transcribed entries were not touched. On 2026-11-22 these were edited by hand: google/gemini-4-argon, google/gemini-4-carbon, google/gemini-4-hydrogen and google/gemini-3.8-flash were added and google/gemini-3.7-flash was updated to $0.75 / $3.75 / $0.075 per MTok from Perplexity's Agent API models page (the Gemini 4 Argon and Carbon rates are introductory pricing through 2026-11-30); gemini-4-carbon was added from LiteLLM's gemini/ and vertex_ai/ items, which agree ($2 / $10 / $0.10, 1,048,576 tokens); max_input_tokens 1,048,576 was added to gemini-4-hydrogen and gemini-4-neon, where LiteLLM's gemini/ and vertex_ai/ items agree. On 2026-12-07 rates were refreshed from LiteLLM commit 1b47d91 the same way (traced from commit 754c222): 47 entries updated and 37 models added; hand-transcribed entries were not touched. On 2026-12-17 rates were refreshed from LiteLLM commit dabcc0b the same way (traced from commit 1b47d91): 46 entries updated and 57 models added; hand-transcribed entries were not touched. On 2026-12-23 rates were refreshed from LiteLLM commit b99a1d5 the same way (traced from commit dabcc0b): 5 entries updated and 38 models added; hand-transcribed entries were not touched. On 2026-12-23 the hand-transcribed entries served through Perplexity were checked against Perplexity's published model table: google/gemini-4-argon, google/gemini-4-carbon, perplexity/deepseek-v4-pro-0813 were corrected (the introductory rates of google/gemini-4-argon and google/gemini-4-carbon had ended), and google/gemini-helium and google/gemini-4-neon were added.",
+ "_notice": "Derived from BerriAI/litellm model_prices_and_context_window.json (MIT License, Copyright (c) 2023 Berri AI), fetched 2026-08-18. Entries whose key contains a provider prefix (e.g. perplexity/, openai/ via Perplexity) were transcribed by hand from Perplexity's published pricing page on 2026-08-20; the same model can cost a different amount through a different gateway. Rates are approximate and provided as-is; verify against each provider's official pricing page. claude-fable-5-1 was transcribed by hand from Anthropic's first-party pricing on 2026-09-02 (cache read $0.25/MTok; other rates as claude-fable-5). max_input_tokens was added on 2026-09-05 from the same LiteLLM file as of that day (bare key first; prefixed candidates only when they agree; omitted when they disagree or are absent) — rates and keys were left untouched. On 2026-09-23 rates were refreshed from LiteLLM commit 721d39f: each entry was traced to the LiteLLM item whose rates it matched in the 2026-08-18 snapshot (commit f570af9), and only entries whose same item changed were updated (154); models that appeared in LiteLLM after 2026-08-18 were added (443) with the same bare-key-first rule. Hand-transcribed entries and entries whose source item left LiteLLM were not touched. On 2026-10-06 rates were refreshed from LiteLLM commit 9cc15e9 the same way (traced from commit 721d39f): 38 entries updated and 111 models added; hand-transcribed entries were not touched. On 2026-10-06 jais-13b-chat and jais-30b-chat were removed: their LiteLLM rates exceed $1,000/MTok and Fuseforks rejects them as malformed. On 2026-10-13 rates were refreshed from LiteLLM commit e5db66d the same way (traced from commit 9cc15e9): 21 entries updated and 30 models added; hand-transcribed entries were not touched. On 2026-10-20 rates were refreshed from LiteLLM commit 7ef9268 the same way (traced from commit e5db66d): 0 entries updated and 22 models added; hand-transcribed entries were not touched. On 2026-10-29 rates were refreshed from LiteLLM commit 42d2909 the same way (traced from commit 7ef9268): 19 entries updated and 57 models added; hand-transcribed entries were not touched. On 2026-11-08 cache_write_1h_per_mtok was added by hand to claude-opus-5-5 ($8/MTok) and claude-mythos-5-1 ($20/MTok): Anthropic's prompt-caching documentation prices 1-hour cache writes at 2 times the base input price; no other entry was touched. On 2026-11-15 rates were refreshed from LiteLLM commit 09ce4f5 the same way (traced from commit 42d2909): 15 entries updated and 177 models added; hand-transcribed entries were not touched. On 2026-11-22 rates were refreshed from LiteLLM commit 754c222 the same way (traced from commit 09ce4f5): 11 entries updated and 51 models added; hand-transcribed entries were not touched. On 2026-11-22 these were edited by hand: google/gemini-4-argon, google/gemini-4-carbon, google/gemini-4-hydrogen and google/gemini-3.8-flash were added and google/gemini-3.7-flash was updated to $0.75 / $3.75 / $0.075 per MTok from Perplexity's Agent API models page (the Gemini 4 Argon and Carbon rates are introductory pricing through 2026-11-30); gemini-4-carbon was added from LiteLLM's gemini/ and vertex_ai/ items, which agree ($2 / $10 / $0.10, 1,048,576 tokens); max_input_tokens 1,048,576 was added to gemini-4-hydrogen and gemini-4-neon, where LiteLLM's gemini/ and vertex_ai/ items agree. On 2026-12-07 rates were refreshed from LiteLLM commit 1b47d91 the same way (traced from commit 754c222): 47 entries updated and 37 models added; hand-transcribed entries were not touched. On 2026-12-17 rates were refreshed from LiteLLM commit dabcc0b the same way (traced from commit 1b47d91): 46 entries updated and 57 models added; hand-transcribed entries were not touched. On 2026-12-23 rates were refreshed from LiteLLM commit b99a1d5 the same way (traced from commit dabcc0b): 5 entries updated and 38 models added; hand-transcribed entries were not touched. On 2026-12-23 the hand-transcribed entries served through Perplexity were checked against Perplexity's published model table: google/gemini-4-argon, google/gemini-4-carbon, perplexity/deepseek-v4-pro-0813 were corrected (the introductory rates of google/gemini-4-argon and google/gemini-4-carbon had ended), and google/gemini-helium and google/gemini-4-neon were added. On 2026-12-29 rates were refreshed from LiteLLM commit fc96759 the same way (traced from commit b99a1d5): 12 entries updated and 42 models added; hand-transcribed entries were not touched.",
  "version": 1,
- "fetched": "2026-12-23",
+ "fetched": "2026-12-29",
  "models": [
   {
    "key": "ALIA-40b-instruct_Q8_0",
@@ -215,9 +215,9 @@
   {
    "key": "DeepSeek-V4.1-Flash-1214-spot",
    "max_input_tokens": 1048576,
-   "input_per_mtok": 0.06,
-   "output_per_mtok": 0.24,
-   "cache_read_per_mtok": 0.0012
+   "input_per_mtok": 0.075,
+   "output_per_mtok": 0.3,
+   "cache_read_per_mtok": 0.0015
   },
   {
    "key": "DeepSeek-V4.1-Flash-Fast",
@@ -1770,6 +1770,13 @@
    "cache_read_per_mtok": 0.1
   },
   {
+   "key": "abliterated-model-large-flash-v2",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 1.0,
+   "output_per_mtok": 2.0,
+   "cache_read_per_mtok": 0.1
+  },
+  {
    "key": "abliterated-model-large-v2",
    "max_input_tokens": 1000000,
    "input_per_mtok": 3.0,
@@ -1871,6 +1878,14 @@
    "max_input_tokens": 8192,
    "input_per_mtok": 1.8,
    "output_per_mtok": 1.8
+  },
+  {
+   "key": "amazon-ergo-1.0",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 1.1,
+   "output_per_mtok": 3.3,
+   "cache_read_per_mtok": 0.033,
+   "cache_write_per_mtok": 1.375
   },
   {
    "key": "amazon.nova-2-lite-v1:0",
@@ -2571,6 +2586,13 @@
    "output_per_mtok": 0.0
   },
   {
+   "key": "arlen-1",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 3.0,
+   "output_per_mtok": 10.0,
+   "cache_read_per_mtok": 0.3
+  },
+  {
    "key": "au.anthropic.claude-fable-5",
    "max_input_tokens": 1000000,
    "input_per_mtok": 11.0,
@@ -2718,6 +2740,13 @@
    "cache_read_per_mtok": 0.05
   },
   {
+   "key": "beam-contributor",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
    "key": "beam-free",
    "max_input_tokens": 1048576,
    "input_per_mtok": 0.0,
@@ -2753,6 +2782,14 @@
    "max_input_tokens": 8000,
    "input_per_mtok": 0.01,
    "output_per_mtok": 0.01
+  },
+  {
+   "key": "big-pickle",
+   "max_input_tokens": 160000,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0,
+   "cache_write_per_mtok": 0.0
   },
   {
    "key": "bodybuilder",
@@ -5515,6 +5552,13 @@
    "cache_read_per_mtok": 0.16
   },
   {
+   "key": "deepseek-v4-pro:cloud",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 1.32,
+   "output_per_mtok": 3.96,
+   "cache_read_per_mtok": 0.044
+  },
+  {
    "key": "deepseek-v4-pro:variant1",
    "max_input_tokens": 1000000,
    "input_per_mtok": 2.55,
@@ -5587,18 +5631,25 @@
   {
    "key": "deepseek-v4.1-flash-fast",
    "max_input_tokens": 1048576,
-   "input_per_mtok": 0.01,
-   "output_per_mtok": 1.2,
-   "cache_read_per_mtok": 0.0,
-   "cache_write_per_mtok": 0.09
+   "input_per_mtok": 0.325,
+   "output_per_mtok": 1.3,
+   "cache_read_per_mtok": 0.0065,
+   "cache_write_per_mtok": 0.325
   },
   {
    "key": "deepseek-v4.1-flash-fast-fp4",
    "max_input_tokens": 1048576,
-   "input_per_mtok": 0.01,
-   "output_per_mtok": 1.2,
-   "cache_read_per_mtok": 0.0,
-   "cache_write_per_mtok": 0.09
+   "input_per_mtok": 0.325,
+   "output_per_mtok": 1.3,
+   "cache_read_per_mtok": 0.0065,
+   "cache_write_per_mtok": 0.325
+  },
+  {
+   "key": "deepseek-v4.1-flash-free",
+   "max_input_tokens": 200000,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
   },
   {
    "key": "deepseek-v4.1-flash-maas",
@@ -5608,11 +5659,25 @@
    "cache_read_per_mtok": 0.03
   },
   {
+   "key": "deepseek-v4.1-flash-ultra-fast",
+   "max_input_tokens": 1000000,
+   "input_per_mtok": 1.2,
+   "output_per_mtok": 4.8,
+   "cache_read_per_mtok": 0.024
+  },
+  {
    "key": "deepseek-v4.1-flash:batch",
    "max_input_tokens": 1048576,
    "input_per_mtok": 0.112,
    "output_per_mtok": 0.336,
    "cache_read_per_mtok": 0.00336
+  },
+  {
+   "key": "deepseek-v4.1-flash:cloud",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.3,
+   "output_per_mtok": 1.2,
+   "cache_read_per_mtok": 0.006
   },
   {
    "key": "deepseek-v4p1-flash",
@@ -6013,7 +6078,7 @@
   {
    "key": "embed-multilingual-light-v3.0",
    "max_input_tokens": 1024,
-   "input_per_mtok": 100.0,
+   "input_per_mtok": 0.1,
    "output_per_mtok": 0.0
   },
   {
@@ -6111,11 +6176,32 @@
    "output_per_mtok": 0.1
   },
   {
+   "key": "ernie-5-5-flash-preview",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.21,
+   "output_per_mtok": 0.8475,
+   "cache_read_per_mtok": 0.021
+  },
+  {
    "key": "ernie-5.1",
    "max_input_tokens": 119000,
    "input_per_mtok": 0.5634,
    "output_per_mtok": 2.5353,
    "cache_read_per_mtok": 0.5634
+  },
+  {
+   "key": "ernie-5.5-flash-preview",
+   "max_input_tokens": 1000000,
+   "input_per_mtok": 0.149138,
+   "output_per_mtok": 0.596552,
+   "cache_read_per_mtok": 0.0149138
+  },
+  {
+   "key": "ernie-light-dt-1-0",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.8475,
+   "output_per_mtok": 2.955,
+   "cache_read_per_mtok": 0.08475
   },
   {
    "key": "eu.amazon.nova-2-lite-v1:0",
@@ -6502,6 +6588,13 @@
    "output_per_mtok": 0.6
   },
   {
+   "key": "flint-v1.1-free",
+   "max_input_tokens": 262144,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
    "key": "flux-1-dev",
    "max_input_tokens": 4096,
    "input_per_mtok": 0.1,
@@ -6646,6 +6739,13 @@
    "input_per_mtok": 2.0,
    "output_per_mtok": 6.0,
    "cache_read_per_mtok": 0.25
+  },
+  {
+   "key": "fugu-max-v2-0",
+   "max_input_tokens": 1000000,
+   "input_per_mtok": 1.0,
+   "output_per_mtok": 4.5,
+   "cache_read_per_mtok": 0.1
   },
   {
    "key": "fugu-ultra",
@@ -7164,6 +7264,13 @@
    "cache_read_per_mtok": 0.075
   },
   {
+   "key": "gemini-helium-cyber-permissive",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 1.5,
+   "output_per_mtok": 7.5,
+   "cache_read_per_mtok": 0.075
+  },
+  {
    "key": "gemini-live-2.5-flash-preview-native-audio-09-2025",
    "max_input_tokens": 1048576,
    "input_per_mtok": 0.3,
@@ -7606,7 +7713,8 @@
    "key": "glm-5-3-flash",
    "max_input_tokens": 1048576,
    "input_per_mtok": 0.075,
-   "output_per_mtok": 0.25
+   "output_per_mtok": 0.25,
+   "cache_read_per_mtok": 0.0675
   },
   {
    "key": "glm-5-4",
@@ -7713,6 +7821,13 @@
    "cache_read_per_mtok": 0.012
   },
   {
+   "key": "glm-5.3-flash:cloud",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.15,
+   "output_per_mtok": 0.5,
+   "cache_read_per_mtok": 0.03
+  },
+  {
    "key": "glm-5.3-flashx",
    "max_input_tokens": 1048576,
    "input_per_mtok": 0.37,
@@ -7747,6 +7862,13 @@
    "input_per_mtok": 0.45,
    "output_per_mtok": 2.0,
    "cache_read_per_mtok": 0.1
+  },
+  {
+   "key": "glm-5.4:cloud",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 1.4,
+   "output_per_mtok": 4.4,
+   "cache_read_per_mtok": 0.26
   },
   {
    "key": "glm-5p1",
@@ -7880,6 +8002,20 @@
    "input_per_mtok": 1.05,
    "output_per_mtok": 3.3,
    "cache_read_per_mtok": 0.195
+  },
+  {
+   "key": "glm-5p4",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 1.4,
+   "output_per_mtok": 4.4,
+   "cache_read_per_mtok": 0.26
+  },
+  {
+   "key": "glm-5p4-spot",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.7,
+   "output_per_mtok": 2.2,
+   "cache_read_per_mtok": 0.13
   },
   {
    "key": "glm-fast-latest",
@@ -8254,10 +8390,10 @@
   {
    "key": "global.openai.gpt-daybreak-blue-5.6-sol",
    "max_input_tokens": 922000,
-   "input_per_mtok": 4.0,
-   "output_per_mtok": 20.0,
-   "cache_read_per_mtok": 0.4,
-   "cache_write_per_mtok": 5.0
+   "input_per_mtok": 5.0,
+   "output_per_mtok": 30.0,
+   "cache_read_per_mtok": 0.5,
+   "cache_write_per_mtok": 6.25
   },
   {
    "key": "global.openai.gpt-daybreak-blue-6-luna",
@@ -10837,11 +10973,55 @@
    "cache_read_per_mtok": 0.003
   },
   {
+   "key": "hy4-flash-free",
+   "max_input_tokens": 983040,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
    "key": "hy4-flash-spot",
    "max_input_tokens": 524288,
    "input_per_mtok": 0.035,
    "output_per_mtok": 0.1405,
    "cache_read_per_mtok": 0.0015
+  },
+  {
+   "key": "hy4p1-flash",
+   "max_input_tokens": 524288,
+   "input_per_mtok": 0.07,
+   "output_per_mtok": 0.281,
+   "cache_read_per_mtok": 0.003
+  },
+  {
+   "key": "hydra-1-flash",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.15,
+   "output_per_mtok": 0.5,
+   "cache_read_per_mtok": 0.03
+  },
+  {
+   "key": "iceman-contributor-free",
+   "max_input_tokens": 917504,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
+   "key": "iceman-free",
+   "max_input_tokens": 262144,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
+   "key": "in.anthropic.claude-haiku-4-5-20251001-v1:0",
+   "max_input_tokens": 200000,
+   "input_per_mtok": 1.1,
+   "output_per_mtok": 5.5,
+   "cache_read_per_mtok": 0.11,
+   "cache_write_per_mtok": 1.375,
+   "cache_write_1h_per_mtok": 2.2
   },
   {
    "key": "in.anthropic.claude-haiku-5-5",
@@ -11248,7 +11428,7 @@
    "max_input_tokens": 262144,
    "input_per_mtok": 0.95,
    "output_per_mtok": 4.0,
-   "cache_read_per_mtok": 0.22
+   "cache_read_per_mtok": 0.19
   },
   {
    "key": "kimi-k2-7-code-highspeed",
@@ -11424,6 +11604,14 @@
    "cache_read_per_mtok": 0.225
   },
   {
+   "key": "kimi-k3.1-pro-fast",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 4.0,
+   "output_per_mtok": 20.0,
+   "cache_read_per_mtok": 0.4,
+   "cache_write_per_mtok": 4.0
+  },
+  {
    "key": "kimi-k3.1-pro-highspeed",
    "max_input_tokens": 1048576,
    "input_per_mtok": 4.0,
@@ -11431,6 +11619,21 @@
    "cache_read_per_mtok": 0.2,
    "cache_write_per_mtok": 4.0,
    "cache_write_1h_per_mtok": 8.0
+  },
+  {
+   "key": "kimi-k3.1-pro:cloud",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 2.0,
+   "output_per_mtok": 10.0,
+   "cache_read_per_mtok": 0.2
+  },
+  {
+   "key": "kimi-k3.2-flash",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.3,
+   "output_per_mtok": 1.2,
+   "cache_read_per_mtok": 0.006,
+   "cache_write_per_mtok": 0.3
   },
   {
    "key": "kimi-k3:batch",
@@ -12820,6 +13023,13 @@
    "cache_read_per_mtok": 0.0028
   },
   {
+   "key": "mimo-v2.6-flash-free",
+   "max_input_tokens": 200000,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
    "key": "mimo-v2.6-pro",
    "max_input_tokens": 1048576,
    "input_per_mtok": 0.435,
@@ -13958,6 +14168,20 @@
    "cache_read_per_mtok": 0.002
   },
   {
+   "key": "muse-ember-1.1-free",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
+   "key": "muse-glimmer-1-5-30b",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.15,
+   "output_per_mtok": 0.6,
+   "cache_read_per_mtok": 0.012
+  },
+  {
    "key": "muse-spark-1-1",
    "max_input_tokens": 1048576,
    "input_per_mtok": 1.25,
@@ -14117,6 +14341,13 @@
    "cache_read_per_mtok": 0.00115
   },
   {
+   "key": "nemotron-3.5-lightning-free",
+   "max_input_tokens": 262144,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
+  },
+  {
    "key": "nemotron-3.5-lightning:free",
    "max_input_tokens": 1000000,
    "input_per_mtok": 0.0,
@@ -14134,6 +14365,13 @@
    "input_per_mtok": 0.081,
    "output_per_mtok": 0.4725,
    "cache_read_per_mtok": 0.0135
+  },
+  {
+   "key": "nemotron-3.5-super-vl-free",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.0,
+   "output_per_mtok": 0.0,
+   "cache_read_per_mtok": 0.0
   },
   {
    "key": "nemotron-lightning-3p5-30b-a3b",
@@ -14546,6 +14784,62 @@
    "cache_read_per_mtok": 0.1375
   },
   {
+   "key": "oathbreaker-deepseek-v4.1-flash",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.4,
+   "output_per_mtok": 1.2,
+   "cache_read_per_mtok": 0.05
+  },
+  {
+   "key": "oathbreaker-deepseek-v4.1-flash-1214",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.4,
+   "output_per_mtok": 1.2,
+   "cache_read_per_mtok": 0.05
+  },
+  {
+   "key": "oathbreaker-deepseek-v4.1-flash-fast",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.5,
+   "output_per_mtok": 1.5,
+   "cache_read_per_mtok": 0.05
+  },
+  {
+   "key": "oathbreaker-glm-5.3",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 3.0,
+   "output_per_mtok": 4.0,
+   "cache_read_per_mtok": 0.3
+  },
+  {
+   "key": "oathbreaker-glm-5.3-flash",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 0.4,
+   "output_per_mtok": 1.2,
+   "cache_read_per_mtok": 0.05
+  },
+  {
+   "key": "oathbreaker-glm-5.4",
+   "max_input_tokens": 1048576,
+   "input_per_mtok": 3.0,
+   "output_per_mtok": 4.0,
+   "cache_read_per_mtok": 0.3
+  },
+  {
+   "key": "oathbreaker-kimi-k3.1-pro",
+   "max_input_tokens": 524288,
+   "input_per_mtok": 4.5,
+   "output_per_mtok": 7.0,
+   "cache_read_per_mtok": 0.45
+  },
+  {
+   "key": "oathbreaker-qwen4-35b-a3b",
+   "max_input_tokens": 524288,
+   "input_per_mtok": 0.16,
+   "output_per_mtok": 0.48,
+   "cache_read_per_mtok": 0.02
+  },
+  {
    "key": "olmOCR-7B-0725-FP8",
    "max_input_tokens": 16384,
    "input_per_mtok": 0.27,
@@ -14787,10 +15081,10 @@
   {
    "key": "openai.gpt-daybreak-blue-5.6-sol",
    "max_input_tokens": 1050000,
-   "input_per_mtok": 4.4,
-   "output_per_mtok": 22.0,
-   "cache_read_per_mtok": 0.44,
-   "cache_write_per_mtok": 5.5
+   "input_per_mtok": 5.5,
+   "output_per_mtok": 33.0,
+   "cache_read_per_mtok": 0.55,
+   "cache_write_per_mtok": 6.875
   },
   {
    "key": "openai.gpt-daybreak-blue-6-luna",
@@ -14986,14 +15280,16 @@
   },
   {
    "key": "perplexity-advanced-deep-research",
-   "input_per_mtok": 12.0,
-   "output_per_mtok": 60.0
+   "input_per_mtok": 3.0,
+   "output_per_mtok": 12.0,
+   "cache_read_per_mtok": 0.15
   },
   {
    "key": "perplexity-deep-research",
    "max_input_tokens": 919327,
-   "input_per_mtok": 4.8,
-   "output_per_mtok": 19.0
+   "input_per_mtok": 3.0,
+   "output_per_mtok": 12.0,
+   "cache_read_per_mtok": 0.15
   },
   {
    "key": "perplexity-pro-search",
@@ -17174,6 +17470,11 @@
    "cache_read_per_mtok": 0.03
   },
   {
+   "key": "unlimited-ocr-2",
+   "input_per_mtok": 0.15,
+   "output_per_mtok": 0.6
+  },
+  {
    "key": "unslopnemo-12b",
    "max_input_tokens": 1024000,
    "input_per_mtok": 0.4,
@@ -17907,10 +18208,10 @@
   {
    "key": "us.openai.gpt-daybreak-blue-5.6-sol",
    "max_input_tokens": 922000,
-   "input_per_mtok": 4.4,
-   "output_per_mtok": 22.0,
-   "cache_read_per_mtok": 0.44,
-   "cache_write_per_mtok": 5.5
+   "input_per_mtok": 5.5,
+   "output_per_mtok": 33.0,
+   "cache_read_per_mtok": 0.55,
+   "cache_write_per_mtok": 6.875
   },
   {
    "key": "us.openai.gpt-daybreak-blue-6-luna",
@@ -18380,7 +18681,7 @@
    "max_input_tokens": 1048576,
    "input_per_mtok": 1.4,
    "output_per_mtok": 4.4,
-   "cache_read_per_mtok": 0.14
+   "cache_read_per_mtok": 0.18
   },
   {
    "key": "zai-glm-latest",
