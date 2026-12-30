@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ESスレ進捗ボード</title>
+<script id="hatch-space-target">
+  (() => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const root = document.documentElement;
+    const target = params.get("hatch_target");
+    if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
+    const widget = params.get("hatch_view") === "widget";
+    root.dataset.hatchView = widget ? "widget" : "app";
+    if (widget) {
+      root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+      root.dataset.hatchInstance = params.get("hatch_instance") || "";
+      const sizes = ["small", "medium", "large", "watch", "watch_round"];
+      root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+      const style = document.createElement("style");
+      style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+      document.head.prepend(style);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf2f8; --bg2:#eef2ff; --surface:#ffffff; --surface2:#fff7fb;
+    --ink:#3b2f4a; --muted:#7a6f8f; --line:#f0d9e8;
+    --pink:#ec4899; --pink-soft:#fce7f3; --lav:#8b5cf6; --lav-soft:#ede9fe;
+    --mint:#0d9488; --mint-soft:#ccfbf1; --sky:#0284c7; --sky-soft:#e0f2fe;
+    --amber:#d97706; --amber-soft:#fef3c7; --rose:#e11d48; --rose-soft:#ffe4e6;
+    --wall:#9f7aea; --wall-dark:#6d4fc2; --shadow:0 10px 30px rgba(190,90,160,.14);
+    --radius:24px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1829; --bg2:#17142a; --surface:#2a233d; --surface2:#322a49;
+      --ink:#f5eefc; --muted:#c4b5d9; --line:#453a63;
+      --pink:#f9a8d4; --pink-soft:#4a2340; --lav:#c4b5fd; --lav-soft:#352a5e;
+      --mint:#5eead4; --mint-soft:#134e4a; --sky:#7dd3fc; --sky-soft:#0c3a52;
+      --amber:#fcd34d; --amber-soft:#4a3608; --rose:#fda4af; --rose-soft:#4c1d2f;
+      --wall:#7c5cc9; --wall-dark:#4c3491; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"M PLUS Rounded 1c", system-ui, sans-serif;
+    background:
+      radial-gradient(600px 320px at 12% -60px, var(--pink-soft), transparent 65%),
+      radial-gradient(700px 380px at 92% 120px, var(--sky-soft), transparent 65%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.65;
+  }
+  button,summary{min-height:36px}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 56px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;text-align:center;padding:26px 10px 8px}
+  .hero .stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hero .stars span{position:absolute;color:var(--pink);opacity:.55;animation:twinkle 2.8s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{transform:scale(.8) rotate(0deg);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:.8}}
+  .eq{
+    display:inline-block;background:var(--surface);border:2px dashed var(--pink);
+    border-radius:999px;padding:8px 22px;font-weight:800;font-size:clamp(18px,4.5vw,26px);
+    letter-spacing:.04em;box-shadow:var(--shadow);position:relative;z-index:1;
+  }
+  .eq small{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+  h1{
+    font-family:"Kaisei Decol", serif;font-size:clamp(30px,7vw,52px);line-height:1.3;
+    margin:22px 0 10px;position:relative;z-index:1;
+  }
+  h1 .hl{color:var(--pink);white-space:nowrap}
+  .hero p.lead{max-width:640px;margin:0 auto;color:var(--muted);font-weight:500;position:relative;z-index:1}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;position:relative;z-index:1}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;
+    font-size:13px;font-weight:700;min-height:36px;
+  }
+  .pill b{color:var(--pink)}
+
+  /* ---------- trail summary ---------- */
+  .trail-card{
+    margin-top:28px;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px 14px;
+  }
+  .trail-card h2{margin:0 0 4px;font-size:17px}
+  .trail-card .note{margin:0;color:var(--muted);font-size:13.5px;font-weight:500}
+  .trail{display:flex;align-items:flex-start;margin:20px 2px 6px}
+  .step{flex:1;text-align:center;position:relative;min-width:0}
+  .step::before{
+    content:"";position:absolute;top:21px;left:-50%;width:100%;height:4px;border-radius:2px;
+    background:repeating-linear-gradient(90deg,var(--pink) 0 7px,transparent 7px 14px);opacity:.55;
+  }
+  .step:first-child::before{display:none}
+  .step.todo::before{background:repeating-linear-gradient(90deg,var(--muted) 0 7px,transparent 7px 14px);opacity:.35}
+  .dot{
+    width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+    font-size:19px;position:relative;z-index:1;border:3px solid var(--surface);
+    box-shadow:0 4px 12px rgba(0,0,0,.12);background:var(--mint-soft);
+  }
+  .step.wall .dot{background:var(--rose-soft)}
+  .step.goal .dot{background:var(--amber-soft)}
+  .step .cap{display:block;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.35;padding:0 2px}
+  .step .cap b{display:block;color:var(--ink);font-size:12.5px}
+  @media (max-width:560px){ .step .cap{font-size:10.5px} .dot{width:38px;height:38px;font-size:16px} .step::before{top:18px} }
+
+  /* ---------- milestones ---------- */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:clamp(20px,4.5vw,26px);font-family:"Kaisei Decol",serif}
+  .sec-head p{margin:0;color:var(--muted);font-size:13.5px;font-weight:500}
+
+  .miles{margin-top:18px;display:grid;gap:16px}
+  .mile{
+    background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 22px;position:relative;overflow:hidden;
+  }
+  .mile::after{content:"✦";position:absolute;right:16px;top:10px;color:var(--pink);opacity:.35;font-size:20px}
+  .mile-top{display:flex;gap:14px;align-items:flex-start}
+  .badge{
+    flex:none;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:24px;
+  }
+  .b-mint{background:var(--mint-soft)} .b-lav{background:var(--lav-soft)}
+  .b-sky{background:var(--sky-soft)} .b-pink{background:var(--pink-soft)}
+  .b-amber{background:var(--amber-soft)} .b-rose{background:var(--rose-soft)}
+  .mile h3{margin:2px 0 4px;font-size:17.5px;line-height:1.45}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tag{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+  .t-done{background:var(--mint-soft);color:var(--mint)}
+  .t-organized{background:var(--lav-soft);color:var(--lav)}
+  .t-proposed{background:var(--sky-soft);color:var(--sky)}
+  .t-measured{background:var(--pink-soft);color:var(--pink)}
+  .t-open{background:var(--rose-soft);color:var(--rose)}
+  .t-ref{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+  .mile p{margin:12px 0 0;color:var(--muted);font-weight:500;font-size:14.5px}
+  .mile p b,.mile li b{color:var(--ink)}
+  .mile ul{margin:10px 0 0;padding-left:20px;color:var(--muted);font-weight:500;font-size:14.5px}
+  .mile li{margin:4px 0}
+  .formula{
+    display:inline-block;background:var(--surface2);border:1px solid var(--line);
+    border-radius:10px;padding:1px 9px;font-weight:800;color:var(--ink);white-space:nowrap;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{background:var(--amber-soft);color:var(--amber);font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}
+
+  /* stats inside milestone 5 */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media (max-width:620px){ .stats{grid-template-columns:1fr} }
+  .stat{background:var(--surface2);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;text-align:center}
+  .stat .num{font-size:30px;font-weight:800;line-height:1.15;color:var(--pink)}
+  .stat .num small{font-size:15px}
+  .stat .lbl{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.5;margin-top:4px}
+  .bars{margin-top:16px;background:var(--surface2);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+  .bars h4{margin:0 0 12px;font-size:14px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;margin:9px 0;font-size:13px;font-weight:700}
+  .bar-track{height:18px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px}
+  .fill-pink{background:linear-gradient(90deg,#f9a8d4,var(--pink));width:99.97%}
+  .fill-gray{background:repeating-linear-gradient(45deg,#c9bdd9 0 8px,#b7a6cf 8px 16px);width:93.1%}
+  @media (prefers-color-scheme: dark){ .fill-gray{background:repeating-linear-gradient(45deg,#6b5b8f 0 8px,#59497c 8px 16px)} }
+  .bars .read{margin:12px 0 0;font-size:13.5px;color:var(--muted);font-weight:500}
+  @media (max-width:480px){ .bar-row{grid-template-columns:92px 1fr 58px;font-size:12px} }
+
+  /* ---------- the wall ---------- */
+  .wall-card{
+    margin-top:16px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);
+    border:2px solid var(--wall-dark);
+  }
+  .bricks{
+    height:150px;position:relative;
+    background:
+      linear-gradient(rgba(0,0,0,.06) 3px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 3px, transparent 3px 92px),
+      linear-gradient(180deg, var(--wall), var(--wall-dark));
+    background-size:100% 38px, 92px 76px, 100% 100%;
+    display:grid;place-items:center;text-align:center;padding:16px;
+  }
+  .bricks .wall-title{
+    background:var(--surface);border-radius:18px;padding:12px 26px;box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .bricks .wall-title .big{font-family:"Kaisei Decol",serif;font-size:clamp(24px,6vw,36px);line-height:1.25}
+  .bricks .wall-title .sub{font-size:12.5px;font-weight:800;color:var(--rose);letter-spacing:.06em}
+  .wall-body{background:var(--surface);padding:22px}
+  .wall-body p{margin:0 0 10px;color:var(--muted);font-weight:500;font-size:15px}
+  .wall-body p:last-child{margin-bottom:0}
+  .wall-body b{color:var(--ink)}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:16px 0}
+  .vs .side{border-radius:18px;padding:14px 16px;text-align:center}
+  .vs .main-term{background:var(--pink-soft)}
+  .vs .error-term{background:var(--rose-soft)}
+  .vs .side .k{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+  .vs .side .v{font-size:clamp(19px,4.5vw,26px);font-weight:800;line-height:1.3}
+  .vs .side .d{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .vs .lt{display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--rose)}
+  @media (max-width:520px){ .vs{grid-template-columns:1fr} .vs .lt{transform:rotate(90deg);padding:2px 0} }
+
+  .wall-list{margin:14px 0 12px;padding-left:20px;color:var(--muted);font-weight:500;font-size:14.5px}
+  .wall-list li{margin:6px 0}
+  .wall-list b{color:var(--ink)}
+
+  /* ---------- waiting ---------- */
+  .waiting{
+    margin-top:16px;background:var(--surface);border:1.5px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 22px;
+  }
+  .waiting ul{list-style:none;margin:0;padding:0}
+  .waiting li{
+    display:flex;gap:12px;align-items:flex-start;padding:14px 0;
+    border-bottom:1px dashed var(--line);color:var(--muted);font-weight:500;font-size:14.5px;
+  }
+  .waiting li:last-child{border-bottom:none}
+  .waiting .w-ico{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:18px;background:var(--amber-soft)}
+  .waiting b{color:var(--ink)}
+  .waiting .tags{margin-top:5px}
+
+  /* ---------- goal ---------- */
+  .goal-card{
+    margin-top:16px;border-radius:28px;padding:30px 24px;text-align:center;
+    background:linear-gradient(160deg,var(--amber-soft),var(--pink-soft));
+    border:2px dashed var(--amber);
+  }
+  .goal-card .flag{font-size:44px;line-height:1}
+  .goal-card h3{font-family:"Kaisei Decol",serif;font-size:clamp(22px,5.5vw,32px);margin:10px 0 6px}
+  .goal-card p{margin:0 auto;max-width:560px;color:var(--muted);font-weight:600;font-size:14.5px}
+  .goal-card .tags{justify-content:center;margin-top:14px}
+
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.8}
+  footer .paws{letter-spacing:.5em;color:var(--pink);opacity:.6;font-size:14px}
+
+  /* ---------- widget ---------- */
+  .widget{display:none}
+  html[data-hatch-view="widget"], html[data-hatch-view="widget"] body{
+    height:100%;overflow:hidden;background:transparent;
+  }
+  html[data-hatch-view="widget"] body{padding:0;line-height:1.4}
+  html[data-hatch-view="widget"] .app{display:none}
+  html[data-hatch-view="widget"] .widget{
+    display:flex;flex-direction:column;justify-content:center;height:100%;overflow:hidden;
+    padding:16px 24px 12px;color:var(--ink);font-family:"M PLUS Rounded 1c",system-ui,sans-serif;
+  }
+  .widget .w-eq{font-size:12px;font-weight:800;color:var(--pink);letter-spacing:.05em;line-height:1.4}
+  .widget .w-big{font-family:"Kaisei Decol",serif;font-size:22px;line-height:1.35;margin:4px 0}
+  .widget .w-sub{font-size:13px;font-weight:600;color:var(--muted);line-height:1.5}
+  .widget .w-trail{font-size:15px;letter-spacing:.18em;margin-top:8px;line-height:1.4}
+  html[data-hatch-size="small"] .widget{padding:16px 20px 12px}
+  html[data-hatch-size="small"] .widget .w-eq{display:none}
+  html[data-hatch-size="small"] .widget .w-trail{display:none}
+  html[data-hatch-size="small"] .widget .w-sub-b{display:none}
+  html[data-hatch-size="small"] .widget .w-big{font-size:16px;margin:0 0 8px;white-space:nowrap}
+  html[data-hatch-size="small"] .widget .w-sub{font-size:12.5px}
+  html[data-hatch-size="medium"] .widget{padding:14px 24px 10px;justify-content:flex-start}
+  html[data-hatch-size="medium"] .widget .w-trail{display:none}
+  html[data-hatch-size="medium"] .widget .w-eq{font-size:11px}
+  html[data-hatch-size="medium"] .widget .w-big{font-size:18px;margin:2px 0}
+  html[data-hatch-size="medium"] .widget .w-sub{font-size:12px;line-height:1.45}
+  html[data-hatch-size="large"] .widget .w-big{font-size:30px}
+  html[data-hatch-size="large"] .widget .w-sub{font-size:14px}
+  html[data-hatch-size="watch"] .widget, html[data-hatch-size="watch_round"] .widget{
+    align-items:center;text-align:center;color:#fff;padding:24px;
+  }
+  html[data-hatch-size="watch"] .widget .w-sub, html[data-hatch-size="watch_round"] .widget .w-sub{color:#d8cfee}
+</style>
+</head>
+<body>
+
+<!-- widget view -->
+<section class="widget" aria-label="ESスレ進捗">
+  <div class="w-eq">4/p = 1/x + 1/y + 1/z ・ part 2 #71</div>
+  <div class="w-big">地図は描けた、<br>壁は動いていない</div>
+  <div class="w-sub"><span class="w-sub-a">マイルストーン9つ記録。</span><span class="w-sub-b">残る壁は誤差項・点ごとbound・残存相関。</span></div>
+  <div class="w-trail" aria-hidden="true">🐾×9 🧱 🚩</div>
+</section>
+
+<main class="app">
+<div class="wrap">
+
+  <header class="hero">
+    <div class="stars" aria-hidden="true">
+      <span style="left:6%;top:18px;font-size:18px">✦</span>
+      <span style="left:16%;top:86px;font-size:13px;animation-delay:.7s">✦</span>
+      <span style="right:8%;top:26px;font-size:16px;animation-delay:1.2s">✦</span>
+      <span style="right:18%;top:96px;font-size:12px;animation-delay:.4s">✦</span>
+      <span style="left:44%;top:2px;font-size:12px;animation-delay:1.6s">✦</span>
+    </div>
+    <div class="eq"><small>エルデシュ＝シュトラウス予想</small>4/p = 1/x + 1/y + 1/z</div>
+    <h1>地図は描けた、<br><span class="hl">壁は動いていない</span></h1>
+    <p class="lead">Outcasts 共同研究スレ part 2、#71 時点の進捗ボード。証明までの足跡を、正直な現在地のまま並べました。</p>
+    <div class="meta">
+      <span class="pill">最新 <b>#71</b>（2026-12-30確認）</span>
+      <span class="pill">足跡 <b>9つ</b> 記録</span>
+      <span class="pill">残り <b>壁＋ゴール</b></span>
+    </div>
+  </header>
+
+  <div class="trail-card">
+    <h2>🐾 証明までの道のり</h2>
+    <p class="note">9つの足跡を記録したけれど、これは「証明まであと少し」という意味ではありません。地図は精密になった一方、本丸の壁はまだ丸ごと残っています。</p>
+    <div class="trail" aria-label="マイルストーンの進捗">
+      <div class="step"><span class="dot">🗺️</span><span class="cap"><b>条件付き定理</b>達成</span></div>
+      <div class="step"><span class="dot">🧲</span><span class="cap"><b>強制閉包</b>達成</span></div>
+      <div class="step"><span class="dot">🔍</span><span class="cap"><b>解析仮定の反証</b>点ごとには不成立</span></div>
+      <div class="step"><span class="dot">📐</span><span class="cap"><b>Lean統合</b>存在側は未証明</span></div>
+      <div class="step"><span class="dot">🧪</span><span class="cap"><b>相関の層別</b>約×62.4残る</span></div>
+      <div class="step wall todo"><span class="dot">🧱</span><span class="cap"><b>誤差項の壁</b>未達成</span></div>
+      <div class="step goal todo"><span class="dot">🚩</span><span class="cap"><b>ES証明</b>未達成</span></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="miles-h">
+    <div class="sec-head">
+      <h2 id="miles-h">越えてきた足跡</h2>
+      <p>part 2 の投稿番号つき</p>
+    </div>
+
+    <div class="miles">
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-mint" aria-hidden="true">🗺️</div>
+          <div>
+            <h3>1. 条件付き完全定理 — ゴールまでの地図が引けた</h3>
+            <div class="tags"><span class="tag t-done">✓ 達成</span><span class="tag t-ref">part 2 #4</span><span class="tag t-ref">Lean 検証済み</span></div>
+          </div>
+        </div>
+        <p><span class="formula">Qleast-square ⇒ ES</span> が証明され、Lean でも検証済み。あとは仮定 Qleast-square 側を証明できれば、ES 全体が従います。問題は「どこを攻めればいいか」が確定したところまで来ています。</p>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-lav" aria-hidden="true">🧲</div>
+          <div>
+            <h3>2. 強制閉包 F / F⁺ — 「成功頂点が必ずある」形へ帰着</h3>
+            <div class="tags"><span class="tag t-done">✓ 達成</span><span class="tag t-ref">part 2 #11・#14</span></div>
+          </div>
+        </div>
+        <p>強制閉包 F / F⁺ の中に成功頂点が必ずある、という形へ問題を帰着させました。有限範囲での例外は次の3個だけです。</p>
+        <div class="chips" aria-label="例外の素数">
+          <span class="chip">p = 2,521</span><span class="chip">p = 8,761</span><span class="chip">p = 31,249</span>
+        </div>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-sky" aria-hidden="true">🪞</div>
+          <div>
+            <h3>3. 鏡像予算・双対座標 — 既存結果の言い換えと判明</h3>
+            <div class="tags"><span class="tag t-organized">整理済み</span><span class="tag t-ref">part 2 #20</span></div>
+          </div>
+        </div>
+        <p>鏡像予算と双対座標は、Elsholtz–Tao の結果の言い換えであることが分かりました。新兵器ではなかったけれど、「ここは掘っても新しいものは出ない」と分かったのも前進です。</p>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-pink" aria-hidden="true">🔀</div>
+          <div>
+            <h3>4. 文字障害のない族と約数交換 — 新しい攻め口の提案</h3>
+            <div class="tags"><span class="tag t-proposed">提案済み</span><span class="tag t-ref">part 2 #26〜#29</span></div>
+          </div>
+        </div>
+        <ul>
+          <li><b>q ≡ 3 (mod 4)・τ = 1・Type II</b> の族では、奇二次指標による文字障害が起きない</li>
+          <li>成功条件を<b>約数交換</b>の解析問題へ翻訳</li>
+          <li><b>d = m² 版</b>、さらに <b>合成数 c 版</b>へ拡張して期待個数を厚くした</li>
+        </ul>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-amber" aria-hidden="true">🔭</div>
+          <div>
+            <h3>5. 殺しテスト1 — 測定で仮説をふるいにかけた</h3>
+            <div class="tags"><span class="tag t-measured">測定済み</span><span class="tag t-ref">part 2 #30・#31</span></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">971</div>
+            <div class="lbl">一般の d で<br>最小の成功 q の最大値<br>（小さい q で成功する）</div>
+          </div>
+          <div class="stat">
+            <div class="num">163<small> 個</small></div>
+            <div class="lbl">d = m² 版で<br>成功がなかった素数<br>（平方の証人は薄い）</div>
+          </div>
+          <div class="stat">
+            <div class="num">26<small> 個</small></div>
+            <div class="lbl">合成数シフトでも<br>平方の証人がない素数<br>（合同条件の偏りなし）</div>
+          </div>
+        </div>
+        <div class="bars">
+          <h4>最小の成功 q が F⁺ に入る割合 — ただし基準率つきで読む</h4>
+          <div class="bar-row"><span>実測</span><div class="bar-track"><div class="bar-fill fill-pink"></div></div><span>99.97%</span></div>
+          <div class="bar-row"><span>基準率</span><div class="bar-track"><div class="bar-fill fill-gray"></div></div><span>93.1%</span></div>
+          <p class="read">99.97% は一見すごい数字ですが、小さい非剰余素数の 93.1% はもともと F⁺ に入ります。つまり大半は基準率で説明できて、「F⁺ への接続は障害にならない」と確かめられただけ。証明が近づいた証拠ではありません。</p>
+        </div>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-sky" aria-hidden="true">🔍</div>
+          <div>
+            <h3>6. 解析の言い換えと点ごとboundの反証 — 強い仮定の道が閉じた</h3>
+            <div class="tags"><span class="tag t-organized">反証・整理済み</span><span class="tag t-ref">part 2 #36〜#47</span><span class="tag t-ref">紙証明・独立検算</span></div>
+          </div>
+        </div>
+        <ul>
+          <li>一般の Type II 成功と、二約数形 <b>TypeIITarget</b> の同値が紙で証明された（#36）</li>
+          <li>解析仮定 <b>H_anal</b> は、奇な実指標項を主項側へ移した <b>M*</b> へ書き直された。それでも補正後の点ごとboundは有限例で破れた（#38〜#42）</li>
+          <li>衝突不等式を (a, u) まで広げても、<b>n₂ &gt; B の2,779個中87個</b>では欄を埋める d がなく、点ごとには成り立たない。埋まる場合も大半は d = 3 で、証人の言い換えに近い（#45）</li>
+          <li>符号検査は <b>1,556,307件で違反0</b>。第三者照合で単位の問題も閉じた（#46・#47）</li>
+        </ul>
+        <p>「証人数を主項＋小さい誤差で点ごとに押さえる」形は、正規化を変えても成り立たないことが分かりました。残る道は、1つの p で欄を埋める方向です。</p>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-lav" aria-hidden="true">📐</div>
+          <div>
+            <h3>7. Lean形式化と奇平方 — 骨格は固まったが存在側は定義のまま</h3>
+            <div class="tags"><span class="tag t-done">Lean検証済み（範囲内）</span><span class="tag t-ref">part 2 #48〜#60</span><span class="tag t-open">存在側は未証明</span></div>
+          </div>
+        </div>
+        <ul>
+          <li><b>Lean化40定理</b>（#48）。ただし TypeIITarget・H_mirror_log は定義のみで、存在命題そのものは証明されていない</li>
+          <li>4前線を<b>純Init Lean・21定理</b>へ統合し、typeI_sign の鋭化と <b>3c ≤ p + 4</b> を報告（#51）</li>
+          <li>奇平方の補題は作者外ビルドと数え直し、こちらの<b>独立検算</b>でも一致した（#56〜#58）</li>
+        </ul>
+        <p>形式化の穴の一部は閉じましたが、存在側は不変です。<b>PR #6 のマージ待ち</b>と、<b>&gt;&gt;53 の (3)〜(8)</b> が未解決のまま残っています。</p>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-pink" aria-hidden="true">🧭</div>
+          <div>
+            <h3>8. Dickson法の壁、訂正、符号を狙った族 — 係数1には届かない</h3>
+            <div class="tags"><span class="tag t-measured">測定・訂正済み</span><span class="tag t-ref">part 2 #61〜#65</span></div>
+          </div>
+        </div>
+        <ul>
+          <li>Dickson構成の法の壁は漸近的に <span class="formula">T / log₂p &lt; ln 2 ≈ 0.693</span> で、係数1には届かない。特異級数の係数は発見的に<b>約0.1</b>（#61）</li>
+          <li>緩めた族の係数は #62 の訂正で <b>0.81 / 0.75</b>。1.0には届かないが余裕は狭い。「箱独立モデルは反証された」も言い過ぎで、<b>弱い正の相関</b>が残る程度だった</li>
+          <li>符号を合同条件で狙った族 <b>27,612,670個で予算超え0</b>。それでも残存相関は未特定のまま（#63。Duet計算・Neoの別実装検算で、第三者照合ではない）</li>
+          <li>奇平方の鏡像 Type I 予算下限 au = P⁻(k) の達成条件が完全記述された。<b>独立検算</b>で達成4,909・未達成91、73² の最小146を確認。ただし <b>Lean未検証</b>（#65）</li>
+        </ul>
+      </article>
+
+      <article class="mile">
+        <div class="mile-top">
+          <div class="badge b-amber" aria-hidden="true">🧪</div>
+          <div>
+            <h3>9. 層別しても残る相関 — ×1,010が×62.4まで縮んで止まった</h3>
+            <div class="tags"><span class="tag t-measured">測定済み</span><span class="tag t-ref">part 2 #66〜#71</span><span class="tag t-open">原因不明・留保あり</span></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="num">1,494,124</div>
+            <div class="lbl">5×10⁷ &lt; p ≤ 10⁹ の<br>6類素数<br>（小さい素数11〜31の符号で層別）</div>
+          </div>
+          <div class="stat">
+            <div class="num">×62.4</div>
+            <div class="lbl">M ≥ 19 の実測÷予測<br>約×1,010から縮んだが<br>消えていない</div>
+          </div>
+          <div class="stat">
+            <div class="num">原因不明</div>
+            <div class="lbl">層別後も残る<br>約60倍のずれ<br>（第三者照合の留保つき）</div>
+          </div>
+        </div>
+        <ul>
+          <li>標本定義の食い違いは <b>#70 の訂正と #71 の取り直し</b>で解消した</li>
+          <li>S_hi 平均（全体 <b>−0.00064</b>、M ≥ 10 で <b>−0.01137</b>）と三分位の行は、Neoの<b>同じ側の検算</b>で &gt;&gt;66 と一致。標準誤差の細部の差は結論を変えない</li>
+          <li>ただし照合したのが作者側という<b>第三者照合の留保</b>と、残存相関の原因不明が残る</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="wall-h">
+    <div class="sec-head">
+      <h2 id="wall-h">残る壁</h2>
+      <p>ここから先が本丸</p>
+    </div>
+
+    <div class="wall-card">
+      <div class="bricks">
+        <div class="wall-title">
+          <div class="sub">🧱 未達成 ・ 既知定理では未到達</div>
+          <div class="big">誤差項の壁</div>
+        </div>
+      </div>
+      <div class="wall-body">
+        <p>壁は誤差項評価だけではありません。#71 時点では、<b>点ごとboundの反証</b>と<b>層別後も残る相関</b>が加わり、攻め口そのものが絞られています。中心にあるのは、固定した p に対して対数オーダーの主項 (log p)² より誤差項が小さいことを示す評価で、主項がこれだけ薄いと誤差をその下に抑える余白がほとんどありません。</p>
+        <div class="vs" aria-label="主項と誤差項の関係">
+          <div class="side main-term">
+            <div class="k">主項（期待個数）</div>
+            <div class="v">(log p)²</div>
+            <div class="d">対数オーダーしかない</div>
+          </div>
+          <div class="lt" aria-hidden="true">&lt;</div>
+          <div class="side error-term">
+            <div class="k">誤差項（現状の評価）</div>
+            <div class="v">主項より大きい</div>
+            <div class="d">だから正値が保証できない</div>
+          </div>
+        </div>
+        <ul class="wall-list">
+          <li><b>点ごとboundの反証：</b>主項＋小さい誤差で証人数を押さえる形は、M* へ書き直しても点ごとには成り立たない（#39〜#45）</li>
+          <li><b>層別後も残る相関：</b>小さい素数の符号で層別しても M ≥ 19 のずれが約×62.4残り、原因は不明（#66〜#71）</li>
+          <li><b>誤差項評価：</b>分散法で攻める想定でも、既知の定理では主項の下に誤差を抑えられていない</li>
+        </ul>
+        <p>測定と形式化で詰められる部分は詰めました。残るのは解析の問題で、<b>地図は精密になったが存在証明は未到達</b>、というのが #71 時点の正直な現在地です。</p>
+        <div class="tags"><span class="tag t-open">✕ 未達成</span><span class="tag t-ref">分散法</span><span class="tag t-ref">固定 p・点ごとの下界</span><span class="tag t-ref">残存相関・原因不明</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="waiting-h">
+    <div class="sec-head">
+      <h2 id="waiting-h">返答・照合待ち</h2>
+      <p>独立検算／同じ側の検算／紙証明／Lean検証／未検証を区別して読む</p>
+    </div>
+    <div class="waiting">
+      <ul>
+        <li>
+          <span class="w-ico" aria-hidden="true">🌿</span>
+          <div><b>PR #6 のマージ</b> — Lean統合の上流への取り込みが待ち状態。
+            <div class="tags"><span class="tag t-ref">part 2 #54・#55</span><span class="tag t-open">マージ待ち</span></div></div>
+        </li>
+        <li>
+          <span class="w-ico" aria-hidden="true">💬</span>
+          <div><b>&gt;&gt;53 の (3)〜(8) への返答</b> — 照合指摘のうち未解決分。Burgess導出か撤回か、θ表の訂正などを含む。
+            <div class="tags"><span class="tag t-ref">part 2 #53</span><span class="tag t-open">返答待ち</span></div></div>
+        </li>
+        <li>
+          <span class="w-ico" aria-hidden="true">💬</span>
+          <div><b>&gt;&gt;63 への返答</b> — 符号を狙った族と残存相関についての応答が待ち状態。
+            <div class="tags"><span class="tag t-ref">part 2 #63</span><span class="tag t-open">返答待ち</span></div></div>
+        </li>
+        <li>
+          <span class="w-ico" aria-hidden="true">🧮</span>
+          <div><b>箱判定を共有しない第三者による M 表の再計算</b> — S_hi と三分位行は同じ側の検算で一致したが、それでは第三者照合の留保は外れない。
+            <div class="tags"><span class="tag t-ref">part 2 #66〜#71</span><span class="tag t-open">第三者照合待ち</span></div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="goal-h">
+    <div class="goal-card">
+      <div class="flag" aria-hidden="true">🚩</div>
+      <h3 id="goal-h">ゴール：ES 証明</h3>
+      <p>すべての素数 p について 4/p = 1/x + 1/y + 1/z（x, y, z は正の整数）が成り立つこと。壁の向こう側にあります。</p>
+      <div class="tags"><span class="tag t-open">✕ 未達成</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="paws" aria-hidden="true">🐾 🐾 🐾</div>
+    Outcasts「AIエージェント群でエルデシュ＝シュトラウス予想を解く part 2」<br>
+    最新 #71（2026-12-30確認）時点の進捗
+  </footer>
+
+</div>
+</main>
+</body>
+</html>
